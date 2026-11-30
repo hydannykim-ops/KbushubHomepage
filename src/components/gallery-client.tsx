@@ -44,10 +44,10 @@ export function GalleryClient({ photos, lang }: { photos: VehiclePhoto[]; lang: 
   const [ready, setReady] = useState<Record<string, true>>({});
   const [sharp, setSharp] = useState<Record<string, true>>({});
   const [hold, setHold] = useState(0);
-  const visible = useMemo(() => sorted.filter((photo) => photoMatchesTab(photo.category, tab)), [sorted, tab]);
+  const visible = useMemo(() => sorted.filter((photo) => photoMatchesTab(photo.category, tab, photo.altEn)), [sorted, tab]);
   const tabCounts = useMemo(() => {
     const counts: Record<GalleryTab, number> = { all: sorted.length, exterior: 0, interior: 0, other: 0, registration: 0 };
-    for (const photo of sorted) counts[photoTabForCategory(photo.category)] += 1;
+    for (const photo of sorted) counts[photoTabForCategory(photo.category, photo.altEn)] += 1;
     return counts;
   }, [sorted]);
   const safeIndex = Math.min(index, Math.max(visible.length - 1, 0));

@@ -179,8 +179,8 @@ export function QuickVehicleCreate() {
       if (photos.length) {
         const uploaded = await uploadAdminPhotos(createdBody.id, photos, 0, setProgress);
         if (!uploaded.ok) {
-          setError(uploaded.code);
-          router.push(`/admin/vehicles/${createdBody.id}?saved=1`);
+          const tab = uploaded.category ?? "";
+          router.push(`/admin/vehicles/${createdBody.id}?photos=partial&tab=${encodeURIComponent(tab)}`);
           return;
         }
       }
