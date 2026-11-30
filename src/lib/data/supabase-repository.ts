@@ -23,6 +23,7 @@ import type {
   VehicleQuery,
   VehicleRequest,
 } from "../domain/types";
+import { persistPhotoCategory } from "../domain/photo-categories";
 import { extensionFor, MAX_VEHICLE_PHOTOS, type ImageType } from "../domain/uploads";
 import type {
   DealerListingInput,
@@ -578,18 +579,22 @@ export function createSupabaseRepository() {
       const storagePath = `${vehicleId}/${id}.${extensionFor(file.contentType)}`;
       const uploaded = await service.storage.from("vehicle-photos").upload(storagePath, file.bytes, { contentType: file.contentType, upsert: false });
       if (uploaded.error) fail(uploaded.error, "photo_upload");
+      const stored = persistPhotoCategory(file.category, file.altEn);
       const inserted = await service.from("vehicle_photos").insert({
         id,
         vehicle_id: vehicleId,
-        category: file.category,
+        category: stored.category,
         storage_path: storagePath,
         content_type: file.contentType,
         sort_order: (existing.data ?? []).length,
         is_cover: (existing.data ?? []).every((item) => !item.is_cover),
         alt_ko: file.altKo,
-        alt_en: file.altEn,
+        alt_en: stored.altEn,
       }).select("*").single();
-      if (inserted.error) fail(inserted.error, "photo_insert");
+      if (inserted.error) {
+        await service.storage.from("vehicle-photos").remove([storagePath]);
+        fail(inserted.error, "photo_insert");
+      }
       return mapPhoto(inserted.data as Record<string, unknown>);
     },
     async updatePhoto(vehicleId: string, photoId: string, patch: Partial<Pick<VehiclePhoto, "category" | "sortOrder" | "isCover" | "altKo" | "altEn">>) {
@@ -599,11 +604,22 @@ export function createSupabaseRepository() {
         if (cleared.error) fail(cleared.error, "photo_cover");
       }
       const payload: Record<string, unknown> = {};
-      if (patch.category) payload.category = patch.category;
+      if (patch.category) {
+        let altEn = patch.altEn;
+        if (altEn == null) {
+          const current = await service.from("vehicle_photos").select("alt_en").eq("id", photoId).eq("vehicle_id", vehicleId).maybeSingle();
+          if (current.error) fail(current.error, "photo_update");
+          altEn = typeof current.data?.alt_en === "string" ? current.data.alt_en : "";
+        }
+        const stored = persistPhotoCategory(patch.category, altEn);
+        payload.category = stored.category;
+        payload.alt_en = stored.altEn;
+      } else if (patch.altEn != null) {
+        payload.alt_en = patch.altEn;
+      }
       if (patch.sortOrder != null) payload.sort_order = patch.sortOrder;
       if (patch.isCover != null) payload.is_cover = patch.isCover;
       if (patch.altKo != null) payload.alt_ko = patch.altKo;
-      if (patch.altEn != null) payload.alt_en = patch.altEn;
       const updated = await service.from("vehicle_photos").update(payload).eq("id", photoId).eq("vehicle_id", vehicleId).select("*").single();
       if (updated.error) fail(updated.error, "photo_update");
       return mapPhoto(updated.data as Record<string, unknown>);
@@ -1320,18 +1336,22 @@ export function createSupabaseRepository() {
             .from("vehicle-photos")
             .upload(storagePath, shot.bytes, { contentType: shot.contentType, upsert: false });
           if (uploaded.error) fail(uploaded.error, "dealer_photo_upload");
+          const stored = persistPhotoCategory(shot.category, shot.label);
           const photo = await service.from("vehicle_photos").insert({
             id: photoId,
             vehicle_id: id,
-            category: shot.category,
+            category: stored.category,
             storage_path: storagePath,
             content_type: shot.contentType,
             sort_order: index,
             is_cover: shot.cover,
             alt_ko: shot.label,
-            alt_en: shot.label,
+            alt_en: stored.altEn,
           });
-          if (photo.error) fail(photo.error, "dealer_photo_row");
+          if (photo.error) {
+            await service.storage.from("vehicle-photos").remove([storagePath]);
+            fail(photo.error, "dealer_photo_row");
+          }
         }),
       );
       const vehicle = await loadAdmin(id);

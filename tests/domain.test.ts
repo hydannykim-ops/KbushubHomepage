@@ -982,6 +982,21 @@ test("photo tabs map legacy categories onto gallery groups", async () => {
   assert.equal(photoMatchesTab("tires", "exterior"), true);
   assert.equal(photoMatchesTab("tires", "interior"), false);
 
+  const { persistPhotoCategory, formPhotoCategory, REGISTRATION_MARK } = await import("../src/lib/domain/photo-categories");
+  const other = persistPhotoCategory("other", "Vehicle photo 3");
+  assert.equal(other.category, "defect");
+  assert.equal(other.altEn, "Vehicle photo 3");
+  assert.equal(photoTabForCategory(other.category, other.altEn), "other");
+  const card = persistPhotoCategory("registration", "Vehicle photo 4");
+  assert.equal(card.category, "defect");
+  assert.equal(card.altEn.includes(REGISTRATION_MARK), true);
+  assert.equal(photoTabForCategory(card.category, card.altEn), "registration");
+  assert.equal(formPhotoCategory(card.category, card.altEn), "registration");
+  assert.equal(formPhotoCategory(other.category, other.altEn), "other");
+  const moved = persistPhotoCategory("exterior", card.altEn);
+  assert.equal(moved.category, "exterior");
+  assert.equal(moved.altEn.includes(REGISTRATION_MARK), false);
+
   const none = await readGuidedPhotos(new FormData(), "ko", 20, { requireRequiredSlots: false });
   assert.equal(none.ok, true);
   if (none.ok) assert.equal(none.shots.length, 0);

@@ -46,7 +46,7 @@ export async function uploadAdminPhotos(
   photos: AdminGroupedPhoto[],
   sortBaseStart: number,
   onProgress?: (message: string) => void,
-): Promise<{ ok: true; count: number } | { ok: false; code: string }> {
+): Promise<{ ok: true; count: number } | { ok: false; code: string; category: PhotoTab }> {
   const grouped: Record<PhotoTab, AdminGroupedPhoto[]> = {
     exterior: [],
     interior: [],
@@ -68,7 +68,7 @@ export async function uploadAdminPhotos(
       headers: { accept: "application/json" },
     });
     const body = (await response.json()) as { ok?: boolean; code?: string; count?: number };
-    if (!response.ok || !body.ok) return { ok: false, code: body.code || "photo_upload_failed" };
+    if (!response.ok || !body.ok) return { ok: false, code: body.code || "photo_upload_failed", category: batch.category };
     uploaded += body.count ?? batch.items.length;
   }
   if (photos.length) onProgress?.(`사진 ${uploaded}장 업로드 완료`);
@@ -275,8 +275,14 @@ const uploadErrorLabel: Record<string, string> = {
   too_many_photos: `사진은 최대 ${MAX_VEHICLE_PHOTOS}장까지 올릴 수 있습니다.`,
   invalid_image: "이미지 파일을 열 수 없습니다.",
   unauthorized: "다시 로그인해 주세요.",
-  photo_upload_failed: "사진을 올리지 못했습니다.",
 };
+
+export function adminPhotoUploadError(result: { code: string; category?: PhotoTab }): string {
+  const specific = uploadErrorLabel[result.code];
+  if (specific) return specific;
+  const label = result.category ? LABELS[result.category] : "사진";
+  return `${label} 사진을 저장하지 못했습니다. 그 앞에 올린 사진은 저장되어 있습니다.`;
+}
 
 export function AdminPhotoAppender({ vehicleId, existingCount }: { vehicleId: string; existingCount: number }) {
   const router = useRouter();
@@ -297,7 +303,8 @@ export function AdminPhotoAppender({ vehicleId, existingCount }: { vehicleId: st
     try {
       const result = await uploadAdminPhotos(vehicleId, photos, existingCount, setProgress);
       if (!result.ok) {
-        setError(uploadErrorLabel[result.code] ?? "사진을 올리지 못했습니다.");
+        setError(adminPhotoUploadError(result));
+        router.refresh();
         return;
       }
       ref.current?.clear();

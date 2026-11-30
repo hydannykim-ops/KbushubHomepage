@@ -6,10 +6,33 @@ import { VehicleStatusButton } from "@/components/admin/vehicle-status-button";
 import { getRepository } from "@/lib/data/repository";
 import { internalProfit, formatMoney } from "@/lib/domain/money";
 import { AdminPhotoAppender } from "@/components/admin/photo-groups";
-import { photoCategoryList, photoLabel, statusLabel } from "@/lib/labels";
+import { formPhotoCategory, photoTabForCategory } from "@/lib/domain/photo-categories";
+import { photoCategoryList, photoLabel, photoTabLabel, statusLabel } from "@/lib/labels";
+import type { PhotoCategory } from "@/lib/domain/types";
 
-export default async function EditVehiclePage({ params }: { params: Promise<{ id: string }> }) {
+const PARTIAL_TAB: Record<string, string> = {
+  exterior: "외부",
+  interior: "내부",
+  other: "기타",
+  registration: "등록증",
+};
+
+function storedPhotoCaption(category: PhotoCategory, altEn: string): string {
+  if (category === "defect" || category === "other" || category === "registration") {
+    return photoTabLabel(photoTabForCategory(category, altEn), "ko");
+  }
+  return photoLabel(category, "ko");
+}
+
+export default async function EditVehiclePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ photos?: string; tab?: string }>;
+}) {
   const { id } = await params;
+  const query = await searchParams;
   const vehicle = await getRepository().getAdminVehicle(decodeURIComponent(id));
   if (!vehicle) notFound();
   const profit = internalProfit(vehicle.internal);
@@ -60,6 +83,11 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
             ? "통화가 달라 계산하지 않습니다."
             : "금액이 비어 있어 계산하지 않습니다."}
       </p>
+      {query.photos === "partial" ? (
+        <p className="rounded-md border border-[#f1c4c8] bg-[#fff1f2] px-3 py-2 text-sm text-[#9f1239]">
+          매물은 저장됐습니다. {PARTIAL_TAB[query.tab ?? ""] ?? "일부"} 사진은 저장되지 않았습니다. 그 칸만 다시 올려 주세요.
+        </p>
+      ) : null}
       <div className="rounded-lg border border-line bg-white p-4">
         <VehicleForm vehicle={vehicle} />
       </div>
@@ -85,7 +113,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/api/media/photo/${photo.id}?w=640`}
-                    alt={photo.altKo || photo.altEn || photoLabel(photo.category, "ko")}
+                    alt={photo.altKo || photo.altEn.replace("[[kbus-registration]]", "").trim() || photoLabel(photo.category, "ko")}
                     className="aspect-[4/3] w-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -93,7 +121,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
                 </a>
                 <figcaption className="flex items-center justify-between gap-2 border-t border-line bg-white px-3 py-2 text-xs">
                   <span className="font-semibold text-ink">
-                    {photoLabel(photo.category, "ko")}
+                    {storedPhotoCaption(photo.category, photo.altEn)}
                     {photo.isCover ? " · 대표" : ""}
                   </span>
                   <a href={`/api/media/photo/${photo.id}?w=1600`} target="_blank" rel="noreferrer" className="text-primary">
@@ -133,7 +161,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
                   decoding="async"
                 />
               )}
-              <select name="category" defaultValue={photo.category} className="rounded-md border border-line px-2 py-1 text-sm">
+              <select name="category" defaultValue={formPhotoCategory(photo.category, photo.altEn)} className="rounded-md border border-line px-2 py-1 text-sm">
                 {photoCategoryList.map((category) => (
                   <option key={category} value={category}>
                     {photoLabel(category, "ko")}
