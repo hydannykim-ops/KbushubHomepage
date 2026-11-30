@@ -13,10 +13,9 @@ export const PHOTO_TAB_FIELD: Record<PhotoTab, string> = {
 };
 
 /**
- * The live photo check constraint (migrations 0001/0002) rejects `other` and
- * `registration`. Until that constraint is widened, those tabs are stored as
- * `defect` — which already belongs to the 기타 tab — and a registration card
- * keeps this marker in alt_en so it still opens on the 등록증 tab.
+ * Rows saved before the category check allowed `registration` kept this marker
+ * in alt_en and used `defect` as the stored category. New rows store the real
+ * category. The marker is still recognized so those older rows stay on the 등록증 tab.
  */
 export const REGISTRATION_MARK = "[[kbus-registration]]";
 
@@ -31,18 +30,12 @@ function stripRegistrationMark(altEn: string): string {
 /** Value the admin category menu should show for a stored row. */
 export function formPhotoCategory(category: PhotoCategory, altEn?: string | null): PhotoCategory {
   if (category === "registration" || (category === "defect" && registrationMarked(altEn))) return "registration";
-  if (category === "defect") return "other";
   return category;
 }
 
-/** Category that can be inserted with the current database check. */
+/** Store the selected tab as its own category and drop a legacy registration marker. */
 export function persistPhotoCategory(category: PhotoCategory, altEn: string): { category: PhotoCategory; altEn: string } {
-  const clean = stripRegistrationMark(altEn);
-  if (category === "registration") {
-    return { category: "defect", altEn: clean ? `${REGISTRATION_MARK} ${clean}` : REGISTRATION_MARK };
-  }
-  if (category === "other" || category === "defect") return { category: "defect", altEn: clean };
-  return { category, altEn: clean };
+  return { category, altEn: stripRegistrationMark(altEn) };
 }
 
 /** Map any stored category onto one of the four gallery tabs. */
