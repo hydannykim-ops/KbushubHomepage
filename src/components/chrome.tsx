@@ -190,7 +190,7 @@ export function Header({
           </nav>
         </div>
         <div className="hidden shrink-0 items-center gap-3 md:flex">
-          <PriceBoardButton />
+          <PriceBoardButton lang={lang} />
           {accountLinks.map(([label, hrefValue]) => (
             <Link key={`desk-${label}`} href={hrefValue} prefetch className="text-sm font-semibold text-foreground hover:text-primary">
               {label}
@@ -201,7 +201,7 @@ export function Header({
           </div>
         </div>
         <div className="md:hidden">
-          <PriceBoardButton />
+          <PriceBoardButton lang={lang} />
         </div>
         <details className="md:hidden">
           <summary className="cursor-pointer border border-line px-3 py-2 text-sm">{text.menu}</summary>
