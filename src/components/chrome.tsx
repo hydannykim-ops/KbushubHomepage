@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { BrandLogo, BrandWordmark } from "@/components/brand-logo";
+import { PriceBoardButton } from "@/components/price-board";
 import type { Lang, SessionRole } from "@/lib/domain/types";
 import { copy } from "@/lib/i18n";
 import { langs, langMeta } from "@/lib/i18n/langs";
@@ -189,6 +190,7 @@ export function Header({
           </nav>
         </div>
         <div className="hidden shrink-0 items-center gap-3 md:flex">
+          <PriceBoardButton />
           {accountLinks.map(([label, hrefValue]) => (
             <Link key={`desk-${label}`} href={hrefValue} prefetch className="text-sm font-semibold text-foreground hover:text-primary">
               {label}
@@ -197,6 +199,9 @@ export function Header({
           <div className="flex flex-wrap items-center gap-2">
             <LanguageMenu lang={lang} label={text.language} switchLang={switchLang} />
           </div>
+        </div>
+        <div className="md:hidden">
+          <PriceBoardButton />
         </div>
         <details className="md:hidden">
           <summary className="cursor-pointer border border-line px-3 py-2 text-sm">{text.menu}</summary>
