@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/domain/types";
+
 /** Reference used-bus prices in 만원, by model year. Null means the sheet had no figure. */
 export const PRICE_YEARS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
@@ -11,6 +13,58 @@ export type UsedBusPriceRow = {
   /** Aligned with PRICE_YEARS. */
   prices: Array<number | null>;
 };
+
+const makerEn: Record<PriceMaker, string> = {
+  현대: "Hyundai",
+  기아: "Kia",
+  GM대우: "GM Daewoo",
+};
+
+const modelEn: Record<string, string> = {
+  "카운티 (25인승 숏바디)": "County (25 seats, short)",
+  "카운티 (25인승 롱바디)": "County (25 seats, long)",
+  글로벌: "Global 900",
+  에어로타운: "Aero Town",
+  "뉴슈퍼 에어로시티": "New Super Aero City",
+  유니시티: "Unicity",
+  "유니버스 엘레강스": "Universe Elegance",
+  "유니버스 럭셔리": "Universe Luxury",
+  "유니버스 프라임": "Universe Prime",
+  "유니버스 노블": "Universe Noble",
+  "유니버스 프라임EX": "Universe Prime EX",
+  "유니버스 프라임CNG": "Universe Prime CNG",
+  "유니버스 노블EX": "Universe Noble EX",
+  쏠라티: "Solati",
+  "그랜버드 그린필드": "Granbird Greenfield",
+  "그랜버드 파크웨이": "Granbird Parkway",
+  "그랜버드 선샤인": "Granbird Sunshine",
+  "뉴그랜버드 그린필드": "New Granbird Greenfield",
+  "뉴그랜버드 파크웨이": "New Granbird Parkway",
+  "뉴그랜버드 블루스카이": "New Granbird Blue Sky",
+  "뉴그랜버드 선샤인": "New Granbird Sunshine",
+  "뉴그랜버드 실크로드": "New Granbird Silk Road",
+  BX212: "BX212",
+  레스타: "Resta",
+};
+
+export function priceBoardText(lang: Lang) {
+  const english = lang !== "ko";
+  return {
+    button: english ? "Bus prices" : "중고버스 시세",
+    title: english ? "Used bus prices" : "중고버스 시세",
+    subtitle: english
+      ? `KRW 10,000 per unit · ${PRICE_YEARS[0]}–${PRICE_YEARS[PRICE_YEARS.length - 1]} · A blank year has no listed price.`
+      : `단위 만원 · ${PRICE_YEARS[0]}–${PRICE_YEARS[PRICE_YEARS.length - 1]} · 빈칸은 시세가 없는 연식입니다.`,
+    close: english ? "Close" : "닫기",
+    all: english ? "All" : "전체",
+    model: english ? "Model" : "차종",
+    note: english
+      ? "Reference prices. The actual sale price changes with condition, mileage, and options."
+      : "참고 시세입니다. 실제 매매가는 차량 상태, 주행거리, 옵션에 따라 달라집니다.",
+    maker: (maker: PriceMaker) => (english ? makerEn[maker] : maker),
+    modelName: (model: string) => (english ? (modelEn[model] ?? model) : model),
+  };
+}
 
 export const USED_BUS_PRICES: UsedBusPriceRow[] = [
   { maker: "현대", model: "카운티 (25인승 숏바디)", prices: [3941, 4112, 5035, 7372, 7699, 8006, 8344, 8725, 9239, 9668, 10295] },
