@@ -59,7 +59,7 @@ function PriceBoard({ lang, titleId, onClose }: { lang: Lang; titleId: string; o
 
   return (
     <>
-      <header className="flex items-start justify-between gap-4 border-b border-line bg-[#f7f8fb] px-4 py-4 sm:px-6">
+      <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-[#f7f8fb] px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold tracking-[0.16em] text-primary">K-BUS HUB</p>
           <h2 id={titleId} className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">
@@ -71,7 +71,7 @@ function PriceBoard({ lang, titleId, onClose }: { lang: Lang; titleId: string; o
           {text.close}
         </button>
       </header>
-      <div className="flex gap-2 overflow-x-auto border-b border-line px-4 py-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
+      <div className="flex shrink-0 flex-wrap gap-2 border-b border-line px-4 py-3 sm:px-6">
         <FilterChip active={maker === "all"} onClick={() => setMaker("all")}>
           {text.all} {USED_BUS_PRICES.length}
         </FilterChip>
@@ -147,7 +147,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 border px-3 py-1.5 text-sm font-semibold ${active ? "border-ink bg-ink text-white" : "border-line bg-white text-foreground hover:border-ink"}`}
+      className={`shrink-0 border px-3 py-1.5 text-sm font-semibold leading-5 ${active ? "border-ink bg-ink text-white" : "border-line bg-white text-foreground hover:border-ink"}`}
     >
       {children}
     </button>
