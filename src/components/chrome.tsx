@@ -190,7 +190,6 @@ export function Header({
           </nav>
         </div>
         <div className="hidden shrink-0 items-center gap-3 md:flex">
-          <PriceBoardButton lang={lang} />
           {accountLinks.map(([label, hrefValue]) => (
             <Link key={`desk-${label}`} href={hrefValue} prefetch className="text-sm font-semibold text-foreground hover:text-primary">
               {label}
@@ -199,9 +198,6 @@ export function Header({
           <div className="flex flex-wrap items-center gap-2">
             <LanguageMenu lang={lang} label={text.language} switchLang={switchLang} />
           </div>
-        </div>
-        <div className="md:hidden">
-          <PriceBoardButton lang={lang} />
         </div>
         <details className="md:hidden">
           <summary className="cursor-pointer border border-line px-3 py-2 text-sm">{text.menu}</summary>
@@ -276,6 +272,7 @@ export function Footer({
             </>
           )}
           <Link href={href("/privacy")}>{text.privacyTitle}</Link>
+          <PriceBoardButton lang={lang} />
           <Link href={href("/account/login")}>{text.navLogin}</Link>
           <Link href={href("/agent/login")}>{text.navAgent}</Link>
         </div>
