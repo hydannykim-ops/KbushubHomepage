@@ -35,7 +35,7 @@ function warmIndexes(index: number, length: number) {
   return indexes;
 }
 
-export function GalleryClient({ photos, lang }: { photos: VehiclePhoto[]; lang: Lang }) {
+export function GalleryClient({ photos, lang, soldLabel }: { photos: VehiclePhoto[]; lang: Lang; soldLabel?: string | null }) {
   const text = copy(lang);
   const sorted = useMemo(() => [...photos].sort((a, b) => a.sortOrder - b.sortOrder), [photos]);
   const [tab, setTab] = useState<GalleryTab>("all");
@@ -151,6 +151,7 @@ export function GalleryClient({ photos, lang }: { photos: VehiclePhoto[]; lang: 
               aria-label={text.photos}
               onClick={() => setLightbox(true)}
             />
+            {soldLabel ? <span className="vehicle-card__sold">{soldLabel}</span> : null}
             {many ? (
               <>
                 <FlipButton side="left" label="previous" onClick={goPrev} />

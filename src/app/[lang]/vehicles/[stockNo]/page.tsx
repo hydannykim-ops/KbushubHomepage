@@ -136,7 +136,7 @@ export default async function VehicleDetailPage({
       ) : null}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.78fr)] lg:gap-6">
-        <Gallery photos={vehicle.photos} lang={lang} />
+        <Gallery photos={vehicle.photos} lang={lang} soldLabel={sold ? statusLabel(vehicle.status, lang) : null} />
 
         <aside className="vehicle-summary lg:sticky lg:top-24">
           <div className="vehicle-summary__block">
