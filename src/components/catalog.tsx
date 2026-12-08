@@ -42,8 +42,9 @@ function PhotoFrame({
   const text = copy(lang);
   const cover = vehicle.photos.find((photo) => photo.isCover) ?? vehicle.photos[0];
   const src = cover ? photoUrl(cover, 640) : null;
+  const sold = vehicle.status === "sold";
   return (
-    <div className="vehicle-card__media">
+    <div className={sold ? "vehicle-card__media vehicle-card__media--sold" : "vehicle-card__media"}>
       {src ? (
         // Demo samples are public files; uploaded photos go through the media route.
         // eslint-disable-next-line @next/next/no-img-element
@@ -59,11 +60,12 @@ function PhotoFrame({
       )}
       <span className="vehicle-card__media-shade" aria-hidden />
       <div className="vehicle-card__badges">
-        {vehicle.status !== "available" ? (
+        {vehicle.status !== "available" && !sold ? (
           <span className="vehicle-card__badge vehicle-card__badge--status">{statusLabel(vehicle.status, lang)}</span>
         ) : null}
         {transfer ? <span className="vehicle-card__badge">{transfer}</span> : null}
       </div>
+      {sold ? <span className="vehicle-card__sold">{statusLabel(vehicle.status, lang)}</span> : null}
     </div>
   );
 }
@@ -132,7 +134,7 @@ export function VehicleCard({
   );
 }
 
-export function Gallery({ photos, lang }: { photos: VehiclePhoto[]; lang: Lang }) {
+export function Gallery({ photos, lang, soldLabel }: { photos: VehiclePhoto[]; lang: Lang; soldLabel?: string | null }) {
   const text = copy(lang);
   if (!photos.length) {
     return (
@@ -146,7 +148,7 @@ export function Gallery({ photos, lang }: { photos: VehiclePhoto[]; lang: Lang }
     const src = photoUrl(photo, 1200);
     if (src) preload(src, { as: "image", fetchPriority: index === 0 ? "high" : "low" });
   });
-  return <GalleryClient photos={photos} lang={lang} />;
+  return <GalleryClient photos={photos} lang={lang} soldLabel={soldLabel} />;
 }
 
 /** Encar-style compact facts: identity, year/mileage emphasis, quiet secondary rows. */

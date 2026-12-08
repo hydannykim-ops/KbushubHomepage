@@ -35,7 +35,7 @@ test("price sort keeps currencies apart and puts ask-price last", () => {
   const domestic = filterVehicles(seed.vehicles, { sort: "price_asc" }, "domestic");
   assert.deepEqual(
     domestic.items.map((item) => item.stockNo),
-    ["HB-L-01", "HB-C-01", "HB-L-02", "HB-C-02", "HB-L-TEST", "HB-M-01"],
+    ["HB-C-01", "HB-L-02", "HB-C-02", "HB-L-TEST", "HB-M-01", "HB-L-01"],
   );
   assert.equal(domestic.items.some((item) => item.stockNo === "HB-M-02"), false);
   assert.equal(containsInternalKey(domestic.items), false);
@@ -154,6 +154,17 @@ test("transfer filter and export shipping preference", () => {
     "en",
   );
   assert.equal(quoteMissingShip.ok, false);
+});
+
+test("sold listings stay behind vehicles that are still for sale", () => {
+  const seed = buildSeed();
+  for (const sort of ["newest", "year_desc", "price_desc", "mileage_asc"] as const) {
+    const rows = filterVehicles(seed.vehicles, { sort }, "domestic").items;
+    const soldAt = rows.findIndex((item) => item.status === "sold");
+    assert.ok(soldAt > 0);
+    assert.ok(rows.slice(0, soldAt).every((item) => item.status !== "sold"));
+    assert.ok(rows.slice(soldAt).every((item) => item.status === "sold"));
+  }
 });
 
 test("domestic and export views share one sale status", () => {

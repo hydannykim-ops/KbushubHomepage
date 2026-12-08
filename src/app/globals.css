@@ -318,6 +318,32 @@ button {
   box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 16%, transparent);
 }
 
+.vehicle-card__media--sold .vehicle-card__image {
+  filter: saturate(0.2);
+}
+
+.vehicle-card__media--sold .vehicle-card__media-shade {
+  background: rgba(14, 28, 47, 0.42);
+}
+
+.vehicle-card__sold {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 0.55rem 1.05rem;
+  border: 2px solid #fff;
+  background: #b42318;
+  color: #fff;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow: 0 14px 32px rgba(14, 28, 47, 0.38);
+}
+
 .vehicle-card__body {
   display: grid;
   align-content: start;

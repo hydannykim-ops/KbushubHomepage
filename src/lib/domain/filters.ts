@@ -147,6 +147,9 @@ export function filterVehicles(
 }
 
 function compareVehicles(a: PublicVehicle, b: PublicVehicle, sort: SortKey, mode: TradeMode): number {
+  const soldRank = (vehicle: PublicVehicle) => (vehicle.status === "sold" ? 1 : 0);
+  const soldOrder = soldRank(a) - soldRank(b);
+  if (soldOrder !== 0) return soldOrder;
   if (sort === "newest") return b.createdAt.localeCompare(a.createdAt) || a.stockNo.localeCompare(b.stockNo);
   if (sort === "year_desc" || sort === "year_asc") {
     const dir = sort === "year_desc" ? -1 : 1;
