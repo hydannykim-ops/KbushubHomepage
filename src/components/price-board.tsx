@@ -30,7 +30,7 @@ export function PriceBoardButton({ lang }: { lang: Lang }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex shrink-0 items-center bg-ink px-2.5 py-2 text-sm font-semibold text-white hover:bg-primary sm:px-3"
+        className="w-fit cursor-pointer bg-transparent p-0 text-left text-inherit hover:underline"
       >
         {text.button}
       </button>
