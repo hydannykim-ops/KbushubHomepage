@@ -319,11 +319,11 @@ button {
 }
 
 .vehicle-card__media--sold .vehicle-card__image {
-  filter: saturate(0.2);
+  filter: saturate(0.72);
 }
 
 .vehicle-card__media--sold .vehicle-card__media-shade {
-  background: rgba(14, 28, 47, 0.42);
+  background: linear-gradient(180deg, rgba(14, 28, 47, 0.08) 0%, rgba(14, 28, 47, 0.16) 100%);
 }
 
 .vehicle-card__sold {
@@ -332,16 +332,17 @@ button {
   left: 50%;
   z-index: 2;
   transform: translate(-50%, -50%);
-  padding: 0.55rem 1.05rem;
-  border: 2px solid #fff;
-  background: #b42318;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
   color: #fff;
-  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.15;
+  font-size: clamp(1.02rem, 2.1vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 14px 32px rgba(14, 28, 47, 0.38);
+  box-shadow: 0 10px 24px rgba(14, 28, 47, 0.18);
+  backdrop-filter: blur(12px);
 }
 
 .vehicle-card__body {
