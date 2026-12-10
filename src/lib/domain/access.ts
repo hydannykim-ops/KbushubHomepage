@@ -15,6 +15,7 @@ const internalNames = [
   "purchaseCost",
   "purchaseCurrency",
   "actualSaleAmount",
+  "vatReceiptAmount",
   "saleCurrency",
   "extraCosts",
   "agentFee",

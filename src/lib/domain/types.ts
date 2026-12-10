@@ -49,6 +49,8 @@ export type VehicleInternal = {
   purchaseCost: number | null;
   purchaseCurrency: string | null;
   actualSaleAmount: number | null;
+  /** Amount that can be issued on the VAT receipt. Null when only the sale was entered. */
+  vatReceiptAmount: number | null;
   saleCurrency: string | null;
   extraCosts: number | null;
   agentFee: number | null;

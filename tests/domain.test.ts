@@ -13,7 +13,8 @@ import { standardForModel } from "../src/lib/domain/model-specs";
 import { normalizeReferralCode, referralForInquiry, rememberReferral, whatsappHref, whatsappMessage } from "../src/lib/domain/referral";
 import { acceptOrReject, submissionGate } from "../src/lib/domain/submit";
 import { checkImage } from "../src/lib/domain/uploads";
-import { parseInquiry, parseQuote, parseScrap, parseSell } from "../src/lib/domain/validation";
+import { parseSaleReceipt } from "../src/lib/domain/sale-receipt";
+import { parseInquiry, parseQuote, parseScrap, parseSell, parseVehicle } from "../src/lib/domain/validation";
 import { readGuidedPhotos } from "../src/lib/domain/guided-photos";
 import { clampPhotoWidth, photoUrl } from "../src/lib/domain/photo-url";
 import {
@@ -165,6 +166,40 @@ test("sold listings stay behind vehicles that are still for sale", () => {
     assert.ok(rows.slice(0, soldAt).every((item) => item.status !== "sold"));
     assert.ok(rows.slice(soldAt).every((item) => item.status === "sold"));
   }
+});
+
+test("sale receipt splits 1200/800 into the sale and the VAT invoice amount", () => {
+  assert.deepEqual(parseSaleReceipt("1200/800"), { ok: true, value: { sale: 1200, vat: 800 } });
+  assert.deepEqual(parseSaleReceipt("1,200 / 800"), { ok: true, value: { sale: 1200, vat: 800 } });
+  assert.deepEqual(parseSaleReceipt("1200"), { ok: true, value: { sale: 1200, vat: null } });
+  assert.equal(parseSaleReceipt("1200/").ok, false);
+  assert.equal(parseSaleReceipt("1200/800/1").ok, false);
+
+  const saved = parseVehicle({
+    stockNo: "KB13-VAT1",
+    status: "sold",
+    vehicleClass: "large",
+    maker: "현대",
+    model: "유니버스",
+    transmission: "automatic",
+    fuel: "diesel",
+    steering: "lhd",
+    longBody: null,
+    internal: {
+      actualSaleAmount: "1200/800",
+      purchaseCost: "1000",
+      purchaseCurrency: "KRW",
+      saleCurrency: "KRW",
+      extraCosts: "0",
+      agentFee: "0",
+      feeCurrency: "KRW",
+    },
+  });
+  assert.equal(saved.ok, true);
+  if (!saved.ok) return;
+  assert.equal(saved.data.internal.actualSaleAmount, 1200);
+  assert.equal(saved.data.internal.vatReceiptAmount, 800);
+  assert.deepEqual(internalProfit(saved.data.internal), { status: "amount", amount: 200, currency: "KRW" });
 });
 
 test("domestic and export views share one sale status", () => {
@@ -480,7 +515,7 @@ test("dealer listings publish immediately and customers cannot publish", async (
   assert.equal(listed.items.some((item) => item.stockNo === listing.stockNo), true);
   const leaked = publicJson({
     ...listing,
-    internal: { purchaseCost: 1, purchaseCurrency: "KRW", actualSaleAmount: null, saleCurrency: null, extraCosts: null, agentFee: null, feeCurrency: null, note: "비밀" },
+    internal: { purchaseCost: 1, purchaseCurrency: "KRW", actualSaleAmount: 1200, vatReceiptAmount: 800, saleCurrency: null, extraCosts: null, agentFee: null, feeCurrency: null, note: "비밀" },
     ownerId: dealer.id,
     sellerName: dealer.name,
     sellerEmail: dealer.email,
@@ -488,6 +523,8 @@ test("dealer listings publish immediately and customers cannot publish", async (
   });
   assert.ok(leaked);
   assert.equal(leaked!.includes("purchaseCost"), false);
+  assert.equal(leaked!.includes("vatReceiptAmount"), false);
+  assert.equal(leaked!.includes("800"), false);
   assert.equal(leaked!.includes("비밀"), false);
   assert.equal(leaked!.includes("sellerEmail"), false);
   const owned = await store.listOwned(dealer.id);

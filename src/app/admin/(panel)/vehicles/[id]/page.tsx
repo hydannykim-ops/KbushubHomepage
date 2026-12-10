@@ -82,6 +82,9 @@ export default async function EditVehiclePage({
           : profit.reason === "currency"
             ? "통화가 달라 계산하지 않습니다."
             : "금액이 비어 있어 계산하지 않습니다."}
+        {vehicle.internal.vatReceiptAmount != null
+          ? ` · 부가세 영수증 ${vehicle.internal.vatReceiptAmount.toLocaleString("ko-KR")}`
+          : ""}
       </p>
       {query.photos === "partial" ? (
         <p className="rounded-md border border-[#f1c4c8] bg-[#fff1f2] px-3 py-2 text-sm text-[#9f1239]">
