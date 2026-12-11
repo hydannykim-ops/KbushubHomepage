@@ -48,6 +48,8 @@ export default async function AdminVehiclesPage({
       sellerEmail: vehicle.sellerEmail,
       sellerCompany: vehicle.sellerCompany,
       domesticPriceKrw: vehicle.domesticPriceKrw,
+      actualSaleAmount: vehicle.internal.actualSaleAmount,
+      vatReceiptAmount: vehicle.internal.vatReceiptAmount,
       coverPhotoId: cover?.id ?? null,
       statusLabel: statusLabel(vehicle.status, "ko"),
       createdAt: vehicle.createdAt,

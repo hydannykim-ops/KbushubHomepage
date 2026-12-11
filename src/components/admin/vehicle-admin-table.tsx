@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { notifyAdminSaved } from "@/components/admin/saved-toast";
 import { VehicleStatusButton } from "@/components/admin/vehicle-status-button";
 import { usdFromKrw } from "@/lib/domain/money";
+import { formatSaleReceipt } from "@/lib/domain/sale-receipt";
 import { seoulDateTime } from "@/lib/domain/seoul-time";
 import type { SaleStatus } from "@/lib/domain/types";
 
@@ -20,6 +21,8 @@ export type VehicleAdminRow = {
   sellerEmail: string | null;
   sellerCompany: string | null;
   domesticPriceKrw: number | null;
+  actualSaleAmount: number | null;
+  vatReceiptAmount: number | null;
   coverPhotoId: string | null;
   statusLabel: string;
   createdAt: string;
@@ -134,6 +137,7 @@ export function VehicleAdminTable({ vehicles }: { vehicles: VehicleAdminRow[] })
               <th className="px-3 py-2">출처</th>
               <th className="px-3 py-2">판매자</th>
               <th className="px-3 py-2">국내가</th>
+              <th className="px-3 py-2">실제 판매</th>
               <th className="px-3 py-2">해외 표시</th>
               <th className="px-3 py-2">관리</th>
             </tr>
@@ -183,6 +187,9 @@ export function VehicleAdminTable({ vehicles }: { vehicles: VehicleAdminRow[] })
                         : "-"}
                     </td>
                     <td className="px-3 py-2">{vehicle.domesticPriceKrw ?? "가격 문의"}</td>
+                    <td className="whitespace-nowrap px-3 py-2 tabular-nums" title="앞은 실제 판매금액, 슬래시 뒤는 부가세 영수증액">
+                      {formatSaleReceipt(vehicle.actualSaleAmount, vehicle.vatReceiptAmount) || "-"}
+                    </td>
                     <td className="px-3 py-2">
                       {vehicle.domesticPriceKrw != null
                         ? `US$${usdFromKrw(vehicle.domesticPriceKrw).toLocaleString("en-US")}`
@@ -239,7 +246,7 @@ export function VehicleAdminTable({ vehicles }: { vehicles: VehicleAdminRow[] })
               })
             ) : (
               <tr>
-                <td colSpan={11} className="px-3 py-8 text-center text-muted">
+                <td colSpan={12} className="px-3 py-8 text-center text-muted">
                   표시할 매물이 없습니다.
                 </td>
               </tr>
