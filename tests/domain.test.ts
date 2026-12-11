@@ -17,6 +17,7 @@ import { parseInquiry, parseQuote, parseScrap, parseSell } from "../src/lib/doma
 import { readGuidedPhotos } from "../src/lib/domain/guided-photos";
 import { clampPhotoWidth, photoUrl } from "../src/lib/domain/photo-url";
 import {
+  classForModel,
   makerLabel,
   makersForClass,
   modelLabel,
@@ -570,6 +571,11 @@ test("maker model catalog stays inside the selected vehicle class", () => {
   const mediumMakers = makersForClass("medium");
   assert.ok(mediumMakers.includes("현대"));
   assert.equal(mediumMakers.includes("기아"), false);
+
+  assert.equal(classForModel("스프린터"), "county");
+  assert.ok(modelsForMaker("벤츠", "county").includes("스프린터"));
+  assert.equal(modelsForMaker("벤츠", "medium").includes("스프린터"), false);
+  assert.ok(makersForClass("county").includes("벤츠"));
 
   const seed = buildSeed();
   const medium = filterVehicles(seed.vehicles, { vehicleClass: "medium", sort: "newest" }, "domestic");
