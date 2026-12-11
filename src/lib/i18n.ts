@@ -5,9 +5,10 @@ import { fr } from "./i18n/fr";
 import { km } from "./i18n/km";
 import { ko } from "./i18n/ko";
 import { mn } from "./i18n/mn";
+import { ru } from "./i18n/ru";
 import type { Messages } from "./i18n/messages";
 
-const catalogs: Record<Lang, Messages> = { ko, en, es, fr, km, mn };
+const catalogs: Record<Lang, Messages> = { ko, en, es, fr, km, mn, ru };
 
 export type { Messages };
 

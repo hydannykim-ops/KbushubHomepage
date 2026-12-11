@@ -48,21 +48,44 @@ const modelEn: Record<string, string> = {
 };
 
 export function priceBoardText(lang: Lang) {
-  const english = lang !== "ko";
+  const names = {
+    maker: (maker: PriceMaker) => (lang === "ko" ? maker : makerEn[maker]),
+    modelName: (model: string) => (lang === "ko" ? model : (modelEn[model] ?? model)),
+  };
+  const years = `${PRICE_YEARS[0]}–${PRICE_YEARS[PRICE_YEARS.length - 1]}`;
+  if (lang === "ko") {
+    return {
+      button: "중고버스 시세",
+      title: "중고버스 시세",
+      subtitle: `단위 만원 · ${years} · 빈칸은 시세가 없는 연식입니다.`,
+      close: "닫기",
+      all: "전체",
+      model: "차종",
+      note: "참고 시세입니다. 실제 매매가는 차량 상태, 주행거리, 옵션에 따라 달라집니다.",
+      ...names,
+    };
+  }
+  if (lang === "ru") {
+    return {
+      button: "Цены на автобусы",
+      title: "Цены на автобусы с пробегом",
+      subtitle: `Единица — 10 000 вон · ${years} · Пустой год — цены нет.`,
+      close: "Закрыть",
+      all: "Все",
+      model: "Модель",
+      note: "Ориентировочные цены. Фактическая цена зависит от состояния, пробега и комплектации.",
+      ...names,
+    };
+  }
   return {
-    button: english ? "Bus prices" : "중고버스 시세",
-    title: english ? "Used bus prices" : "중고버스 시세",
-    subtitle: english
-      ? `KRW 10,000 per unit · ${PRICE_YEARS[0]}–${PRICE_YEARS[PRICE_YEARS.length - 1]} · A blank year has no listed price.`
-      : `단위 만원 · ${PRICE_YEARS[0]}–${PRICE_YEARS[PRICE_YEARS.length - 1]} · 빈칸은 시세가 없는 연식입니다.`,
-    close: english ? "Close" : "닫기",
-    all: english ? "All" : "전체",
-    model: english ? "Model" : "차종",
-    note: english
-      ? "Reference prices. The actual sale price changes with condition, mileage, and options."
-      : "참고 시세입니다. 실제 매매가는 차량 상태, 주행거리, 옵션에 따라 달라집니다.",
-    maker: (maker: PriceMaker) => (english ? makerEn[maker] : maker),
-    modelName: (model: string) => (english ? (modelEn[model] ?? model) : model),
+    button: "Bus prices",
+    title: "Used bus prices",
+    subtitle: `KRW 10,000 per unit · ${years} · A blank year has no listed price.`,
+    close: "Close",
+    all: "All",
+    model: "Model",
+    note: "Reference prices. The actual sale price changes with condition, mileage, and options.",
+    ...names,
   };
 }
 

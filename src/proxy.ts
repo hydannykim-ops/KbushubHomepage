@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { normalizeReferralCode } from "@/lib/domain/referral";
+import { langPathPattern } from "@/lib/i18n/langs";
 
 export async function proxy(request: NextRequest) {
   const host = request.headers.get("host")?.split(":")[0]?.toLowerCase();
@@ -20,7 +21,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const requestHeaders = new Headers(request.headers);
-  const lang = pathname.match(/^\/(ko|en|es|fr|km|mn)(\/|$)/)?.[1] ?? "ko";
+  const lang = pathname.match(new RegExp(`^/(${langPathPattern})(/|$)`))?.[1] ?? "ko";
   requestHeaders.set("x-kb-lang", lang);
   const headerRef = normalizeReferralCode(searchParams.get("ref"));
   if (headerRef) requestHeaders.set("x-kb-ref", headerRef);

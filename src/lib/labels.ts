@@ -168,7 +168,33 @@ const mn = {
   longBody: { yes: "Урт их бие", no: "Богино их бие", unknown: "Баталгаажаагүй" },
 } as const;
 
-const catalog = { ko, en, es, fr, km, mn } as const;
+const ru = {
+  status: { available: "В продаже", reserved: "Зарезервирован", sold: "Продан", hidden: "Скрыт", review: "На проверке" },
+  class: { county: "County", medium: "Средний автобус", large: "Большой автобус" },
+  transmission: { manual: "Механика", automatic: "Автомат", unknown: "Не подтверждено" },
+  fuel: { diesel: "Дизель", gasoline: "Бензин", lpg: "LPG", cng: "CNG", electric: "Электро", hybrid: "Гибрид", unknown: "Не подтверждено" },
+  steering: { lhd: "Левый руль", rhd: "Правый руль", unknown: "Не подтверждено" },
+  transfer: { transfer: "Передача лицензии", scrap_replace: "Замена через утилизацию", private_export: "Экспорт / личное пользование", unknown: "Не подтверждено" },
+  shipping: { roro: "RoRo", container: "Контейнер", undecided: "Не решено" },
+  photo: {
+    front: "Спереди",
+    front_side: "Три четверти спереди",
+    rear: "Сзади",
+    exterior: "Снаружи",
+    interior: "Салон",
+    dashboard: "Панель",
+    engine: "Моторный отсек и низ",
+    tires: "Шины",
+    defect: "Дефекты",
+    other: "Другое",
+    registration: "Свидетельство",
+  },
+  photoTab: { all: "Все", exterior: "Снаружи", interior: "Салон", other: "Другое", registration: "Свидетельство" },
+  inquiry: { new: "Новая", consulting: "Консультация", quoted: "Расчёт отправлен", negotiating: "Согласование", contracted: "Договор", closed: "Закрыта" },
+  longBody: { yes: "Длинный кузов", no: "Короткий кузов", unknown: "Не подтверждено" },
+} as const;
+
+const catalog = { ko, en, es, fr, km, mn, ru } as const;
 
 export const photoCategoryList: PhotoCategory[] = [
   "exterior",

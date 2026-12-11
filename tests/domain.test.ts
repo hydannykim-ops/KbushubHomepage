@@ -938,6 +938,7 @@ test("each public page keeps its own canonical and Korean is the default languag
   assert.equal(languages.ko, "https://www.kbushub.com/ko/vehicles/GB15-010884");
   assert.equal(languages["x-default"], languages.ko);
   assert.equal(languages.en, "https://www.kbushub.com/en/vehicles/GB15-010884");
+  assert.equal(languages.ru, "https://www.kbushub.com/ru/vehicles/GB15-010884");
   assert.equal(INDEXNOW_KEY, "kbushub7f3a1c9e4b27");
   if (previous === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
   else process.env.NEXT_PUBLIC_SITE_URL = previous;
