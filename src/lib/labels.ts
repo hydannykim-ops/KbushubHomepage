@@ -148,7 +148,7 @@ const mn = {
   transmission: { manual: "Механик", automatic: "Автомат", unknown: "Баталгаажаагүй" },
   fuel: { diesel: "Дизель", gasoline: "Бензин", lpg: "LPG", cng: "CNG", electric: "Цахилгаан", hybrid: "Гибрид", unknown: "Баталгаажаагүй" },
   steering: { lhd: "Зүүн жолоо", rhd: "Баруун жолоо", unknown: "Баталгаажаагүй" },
-  transfer: { transfer: "Зөвшөөрөл шилжүүлэх", scrap_replace: "Хаягдал солилцох", private_export: "Экспорт / хувийн хэрэглээ", unknown: "Баталгаажаагүй" },
+  transfer: { transfer: "Зөвшөөрөл шилжүүлэх", scrap_replace: "Хаягдал болгож солих", private_export: "Экспорт / хувийн хэрэглээ", unknown: "Баталгаажаагүй" },
   shipping: { roro: "RoRo", container: "Чингэлэг", undecided: "Шийдэгдээгүй" },
   photo: {
     front: "Урд",
