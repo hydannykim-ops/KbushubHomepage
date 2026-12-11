@@ -29,11 +29,11 @@ type Intent = {
 const intents: Intent[] = [
   {
     id: "greeting",
-    keywords: ["안녕", "hello", "hi", "hola", "bonjour", "헬로", "반가", "hey", "좋은", "사와디", "сайн"],
+    keywords: ["안녕", "hello", "hi", "hola", "bonjour", "헬로", "반가", "hey", "좋은", "사와디", "сайн", "привет", "здравствуйте"],
   },
   {
     id: "inventory",
-    keywords: ["매물", "재고", "리스트", "inventory", "stock", "browse", "차량 보", "버스 보", "목록", "disponible", "stock", "voir"],
+    keywords: ["매물", "재고", "리스트", "inventory", "stock", "browse", "차량 보", "버스 보", "목록", "disponible", "voir", "каталог", "наличие"],
   },
   {
     id: "county",
@@ -41,7 +41,7 @@ const intents: Intent[] = [
   },
   {
     id: "export",
-    keywords: ["수출", "export", "exportación", "cotización", "해상", "freight", "cif", "fob", "해외", "abroad", "destination", "수출 절차", "견적 문의"],
+    keywords: ["수출", "export", "exportación", "cotización", "해상", "freight", "cif", "fob", "해외", "abroad", "destination", "수출 절차", "견적 문의", "экспорт"],
   },
   {
     id: "domestic",
@@ -49,7 +49,7 @@ const intents: Intent[] = [
   },
   {
     id: "sell",
-    keywords: ["팔", "매입", "판매", "sell", "dealer", "딜러", "내 차", "등록", "사업자", "수출하기", "export my"],
+    keywords: ["팔", "매입", "판매", "sell", "dealer", "딜러", "내 차", "등록", "사업자", "수출하기", "export my", "продать"],
   },
   {
     id: "wanted",
@@ -61,7 +61,7 @@ const intents: Intent[] = [
   },
   {
     id: "price",
-    keywords: ["가격", "얼마", "price", "견적", "quote", "비용", "budget"],
+    keywords: ["가격", "얼마", "price", "견적", "quote", "비용", "budget", "цена", "стоимость"],
   },
   {
     id: "agent",
@@ -518,6 +518,85 @@ const replies: Record<Lang, Record<IntentId, ChatReply>> = {
       suggestions: ["Нөөц үзэх", "Хүсэлт илгээх", "Холбоо барих"],
     },
   },
+  ru: {
+    greeting: {
+      text: "Здравствуйте. Я помощник K-BUS HUB. Покупателям за рубежом удобно начать с каталога или заявки на автобус.",
+      suggestions: ["Смотреть каталог", "Запросить автобус", "Запросить расчёт", "Контакты"],
+    },
+    inventory: {
+      text: "В каталоге выберите класс → производителя → серию → модель. Склад один и для Кореи, и для экспорта.",
+      links: [{ href: "/vehicles", label: "Смотреть каталог" }],
+      suggestions: ["County", "Запросить автобус", "Запросить расчёт"],
+    },
+    county: {
+      text: "Для Hyundai County сначала выберите класс County, затем производителя и модель.",
+      links: [{ href: "/vehicles?class=county", label: "Склад County" }],
+      suggestions: ["Смотреть каталог", "Запросить автобус"],
+    },
+    export: {
+      text: "Чтобы купить на экспорт, укажите страну и порт в заявке. Сотрудник считает отдельно автобус, внутреннюю перевозку, экспортные расходы, фрахт и инспекцию. Неподтверждённые расходы в итог не входят.",
+      links: [
+        { href: "/wanted", label: "Запросить автобус" },
+        { href: "/inquiry", label: "Запросить расчёт" },
+      ],
+      suggestions: ["Смотреть каталог", "Запросить автобус"],
+    },
+    domestic: {
+      text: "Для покупки в Корее выберите автобус и оставьте заявку или запрос осмотра. Сотрудник подтвердит состояние и сроки; договор согласуется после консультации.",
+      links: [
+        { href: "/vehicles", label: "Смотреть каталог" },
+        { href: "/inquiry", label: "Оставить заявку" },
+      ],
+      suggestions: ["Смотреть каталог", "Запросить автобус"],
+    },
+    sell: {
+      text: "Продать или экспортировать свой автобус в Корее можно только на корейском. Покупателям за рубежом: каталог или заявка на автобус.",
+      links: [
+        { href: "/vehicles", label: "Смотреть каталог" },
+        { href: "/wanted", label: "Запросить автобус" },
+      ],
+      suggestions: ["Смотреть каталог", "Запросить автобус"],
+    },
+    wanted: {
+      text: "Если на складе нет нужного автобуса, оставьте модель, количество и страну — заявка останется в списке консультаций.",
+      links: [{ href: "/wanted", label: "Запросить автобус" }],
+      suggestions: ["Смотреть каталог", "Запросить расчёт"],
+    },
+    contact: {
+      text: "K-BUS HUB · рег. 445-08-03206 · Осан, Кёнгидо · kbushub@naver.com.",
+      links: [
+        { href: "/inquiry", label: "Форма заявки" },
+        { href: "/privacy", label: "Персональные данные" },
+      ],
+      suggestions: ["Смотреть каталог", "Запросить расчёт"],
+    },
+    price: {
+      text: "Если цена не указана, запросите расчёт. В экспорте строки зависят от страны и порта.",
+      links: [
+        { href: "/inquiry", label: "Запросить расчёт" },
+        { href: "/vehicles", label: "Смотреть каталог" },
+      ],
+      suggestions: ["Запросить расчёт", "Контакты"],
+    },
+    agent: {
+      text: "Агент подаёт заявку, ждёт одобрения и получает ссылку на каждый автобус.",
+      links: [{ href: "/partner", label: "Стать партнёром" }],
+      suggestions: ["Смотреть каталог", "Контакты"],
+    },
+    admin: {
+      text: "Админ и агент — только одобренные аккаунты. Покупателям — форма заявки.",
+      links: [{ href: "/inquiry", label: "Форма заявки" }],
+      suggestions: ["Смотреть каталог", "Контакты"],
+    },
+    fallback: {
+      text: "Пока не могу ответить на это автоматически. Выберите тему или оставьте заявку.",
+      links: [
+        { href: "/inquiry", label: "Заявка" },
+        { href: "/vehicles", label: "Каталог" },
+      ],
+      suggestions: ["Смотреть каталог", "Запросить автобус", "Запросить расчёт", "Контакты"],
+    },
+  },
 };
 
 function normalize(input: string): string {
@@ -608,5 +687,15 @@ export const chatUi = {
     send: "Илгээх",
     you: "Та",
     bot: "Туслах",
+  },
+  ru: {
+    title: "Справка K-BUS HUB",
+    subtitle: "Каталог и заявки",
+    open: "Открыть чат",
+    close: "Закрыть",
+    placeholder: "Ваш вопрос…",
+    send: "Отправить",
+    you: "Вы",
+    bot: "Справка",
   },
 } as const;

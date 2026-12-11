@@ -12,6 +12,8 @@ test("used bus price sheet keeps the published noble figure and year columns", (
   assert.equal(formatManWon(null), "–");
   assert.equal(priceBoardText("ko").button, "중고버스 시세");
   assert.equal(priceBoardText("en").button, "Bus prices");
+  assert.equal(priceBoardText("ru").button, "Цены на автобусы");
+  assert.equal(priceBoardText("ru").modelName("유니버스 노블"), "Universe Noble");
   assert.equal(priceBoardText("en").modelName("유니버스 노블"), "Universe Noble");
   assert.equal(priceBoardText("es").maker("현대"), "Hyundai");
   assert.equal(

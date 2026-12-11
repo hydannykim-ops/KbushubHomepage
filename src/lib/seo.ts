@@ -159,7 +159,7 @@ export function organizationJsonLd() {
     description:
       "케이버스허브(K-BUS HUB)는 한국 중고버스 매매·버스수출 매물을 소개합니다.",
     areaServed: ["KR", "Worldwide"],
-    availableLanguage: ["ko", "en", "es", "fr", "km", "mn"],
+    availableLanguage: [...langs],
     sameAs: [base],
   };
 }

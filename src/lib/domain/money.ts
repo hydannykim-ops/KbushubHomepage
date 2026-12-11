@@ -52,6 +52,7 @@ const askPrice: Record<Lang, string> = {
   fr: "Prix sur demande",
   km: "សួរតម្លៃ",
   mn: "Үнэ асуух",
+  ru: "Цена по запросу",
 };
 
 const domesticBasis: Record<Lang, string> = {
@@ -61,6 +62,7 @@ const domesticBasis: Record<Lang, string> = {
   fr: "Prix national",
   km: "តម្លៃក្នុងស្រុក",
   mn: "Дотоод үнэ",
+  ru: "Цена в Корее",
 };
 
 const usdBasis: Record<Exclude<Lang, "ko">, string> = {
@@ -69,6 +71,7 @@ const usdBasis: Record<Exclude<Lang, "ko">, string> = {
   fr: "Prix du véhicule en USD, converti du prix national coréen",
   km: "តម្លៃយានយន្តជា USD បម្លែងពីតម្លៃក្នុងស្រុកកូរ៉េ",
   mn: "Солонгосын дотоод үнээс хөрвүүлсэн ам.долларын үнэ",
+  ru: "Цена автобуса в долларах, пересчитанная из корейской внутренней цены",
 };
 
 function askPrimary(lang: Lang, listedBy?: string | null): string {

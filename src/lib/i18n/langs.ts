@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/domain/types";
 
 /** UI languages for Korea plus export target markets. */
 /** Spanish is listed early — Dominican Republic is a primary export market. */
-export const langs = ["ko", "es", "en", "fr", "km", "mn"] as const;
+export const langs = ["ko", "es", "en", "fr", "km", "mn", "ru"] as const;
 
 export type AppLang = (typeof langs)[number];
 
@@ -16,6 +16,7 @@ export const langMeta: Record<
   fr: { code: "fr", short: "FR", native: "Français", locale: "fr-FR", markets: "Africa" },
   km: { code: "km", short: "KM", native: "ខ្មែរ", locale: "km-KH", markets: "Cambodia" },
   mn: { code: "mn", short: "MN", native: "Монгол", locale: "mn-MN", markets: "Mongolia" },
+  ru: { code: "ru", short: "RU", native: "Русский", locale: "ru-RU", markets: "Russia" },
 };
 
 export function isLang(value: string | undefined | null): value is Lang {

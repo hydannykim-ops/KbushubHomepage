@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { SESSION_COOKIE } from "@/lib/auth/session";
 import { getDataSource } from "@/lib/config";
 import { absoluteUrl } from "@/lib/http/request-url";
+import { langPathPattern } from "@/lib/i18n/langs";
 import { createSupabaseServer } from "@/lib/supabase/clients";
 
 export const runtime = "nodejs";
@@ -11,7 +12,7 @@ function homePath(request: Request): string {
   if (referer) {
     try {
       const path = new URL(referer).pathname;
-      const lang = path.match(/^\/(ko|en|es|fr|km|mn)(\/|$)/)?.[1];
+      const lang = path.match(new RegExp(`^/(${langPathPattern})(/|$)`))?.[1];
       if (lang) return `/${lang}`;
     } catch {
       // fall through
