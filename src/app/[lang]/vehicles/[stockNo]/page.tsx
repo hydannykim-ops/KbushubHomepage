@@ -100,6 +100,7 @@ export default async function VehicleDetailPage({
     stockNo: vehicle.stockNo,
     lang,
     referralCode: ctx.ref,
+    productUrl: `${siteUrl()}/${lang}/vehicles/${encodeURIComponent(vehicle.stockNo)}`,
   });
   const sold = vehicle.status === "sold";
   const showConsult = !sold && !ownerPreview && vehicle.status !== "review" && vehicle.status !== "hidden";
