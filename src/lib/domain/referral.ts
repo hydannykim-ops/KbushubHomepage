@@ -37,13 +37,15 @@ export function whatsappMessage(input: {
   stockNo: string;
   referralCode: string | null;
   mode?: "domestic" | "export";
+  productUrl?: string | null;
 }): string {
+  const link = input.productUrl?.trim() ? `\n${input.productUrl.trim()}` : "";
   if (input.lang === "ko") {
     const kind = input.mode === "export" ? "수출 문의" : "문의";
-    return `K-BUS HUB ${kind}\n매물번호: ${input.stockNo}\n추천코드: ${input.referralCode ?? "없음"}`;
+    return `K-BUS HUB ${kind}\n매물번호: ${input.stockNo}\n추천코드: ${input.referralCode ?? "없음"}${link}`;
   }
   const kind = input.mode === "export" ? "export inquiry" : "inquiry";
-  return `K-BUS HUB ${kind}\nStock no: ${input.stockNo}\nReferral code: ${input.referralCode ?? "none"}`;
+  return `K-BUS HUB ${kind}\nStock no: ${input.stockNo}\nReferral code: ${input.referralCode ?? "none"}${link}`;
 }
 
 export function whatsappHref(e164: string, message: string): string | null {

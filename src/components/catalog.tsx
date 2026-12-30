@@ -234,12 +234,14 @@ export function contactActions(input: {
   stockNo: string;
   lang: Lang;
   referralCode: string | null;
+  productUrl?: string | null;
 }) {
   const message = whatsappMessage({
     lang: input.lang,
     stockNo: input.stockNo,
     referralCode: input.referralCode,
     mode: input.mode,
+    productUrl: input.productUrl,
   });
   const phoneDigits = input.phone?.replace(/[^\d+]/g, "") ?? "";
   const phoneHref = phoneDigits.length >= 8 ? `tel:${phoneDigits.startsWith("+") ? phoneDigits : phoneDigits}` : null;

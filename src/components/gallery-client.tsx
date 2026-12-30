@@ -28,9 +28,10 @@ function ringDistance(from: number, to: number, length: number) {
 function warmIndexes(index: number, length: number) {
   const indexes = new Set<number>();
   if (length <= 0) return indexes;
+  const wrap = (value: number) => ((value % length) + length) % length;
   for (let step = 0; step <= LOOKAHEAD; step += 1) {
-    indexes.add((index + step) % length);
-    indexes.add((index - step + length) % length);
+    indexes.add(wrap(index + step));
+    indexes.add(wrap(index - step));
   }
   return indexes;
 }

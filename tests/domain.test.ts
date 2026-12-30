@@ -241,11 +241,17 @@ test("referral first touch is kept and whatsapp text includes stock and code", (
   const attached = referralForInquiry(next.first, next.latest);
   assert.equal(attached.firstReferralCode, "DEMOAGT1");
   assert.equal(attached.submitReferralCode, "OTHERAGT");
-  const message = whatsappMessage({ lang: "en", stockNo: "HB-C-01", referralCode: attached.firstReferralCode });
+  const productUrl = "https://www.kbushub.com/en/vehicles/HB-C-01";
+  const message = whatsappMessage({ lang: "en", stockNo: "HB-C-01", referralCode: attached.firstReferralCode, productUrl });
   assert.match(message, /HB-C-01/);
   assert.match(message, /DEMOAGT1/);
+  assert.match(message, /https:\/\/www\.kbushub\.com\/en\/vehicles\/HB-C-01/);
+  const korean = whatsappMessage({ lang: "ko", stockNo: "HB-C-01", referralCode: null, productUrl: "https://www.kbushub.com/ko/vehicles/HB-C-01" });
+  assert.match(korean, /매물번호: HB-C-01/);
+  assert.match(korean, /https:\/\/www\.kbushub\.com\/ko\/vehicles\/HB-C-01/);
   assert.equal(whatsappHref("", message), null);
   assert.match(whatsappHref("971500000000", message) ?? "", /DEMOAGT1/);
+  assert.match(decodeURIComponent(whatsappHref("971500000000", message) ?? ""), /https:\/\/www\.kbushub\.com\/en\/vehicles\/HB-C-01/);
 });
 
 test("submission gate never treats a closed live channel as success", async () => {
