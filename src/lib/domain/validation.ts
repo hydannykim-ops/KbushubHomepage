@@ -11,6 +11,7 @@ import type {
   VehicleClass,
 } from "./types";
 import { parseModelYearMonth } from "./model-year";
+import { parseSaleReceipt } from "./sale-receipt";
 import { scrapRegionsKo } from "./scrap-regions";
 import { knownMakerModel } from "./vehicle-catalog";
 
@@ -593,6 +594,7 @@ export type VehicleInput = {
     purchaseCost: number | null;
     purchaseCurrency: string | null;
     actualSaleAmount: number | null;
+    vatReceiptAmount: number | null;
     saleCurrency: string | null;
     extraCosts: number | null;
     agentFee: number | null;
@@ -658,7 +660,7 @@ export function parseVehicle(body: unknown): { ok: true; data: VehicleInput } | 
         .object({
           purchaseCost: optionalNumber(0, 5_000_000_000),
           purchaseCurrency: z.union([z.string(), z.null()]).optional(),
-          actualSaleAmount: optionalNumber(0, 5_000_000_000),
+          actualSaleAmount: z.union([z.string(), z.number(), z.null()]).optional(),
           saleCurrency: z.union([z.string(), z.null()]).optional(),
           extraCosts: optionalNumber(0, 5_000_000_000),
           agentFee: optionalNumber(0, 5_000_000_000),
@@ -691,6 +693,10 @@ export function parseVehicle(body: unknown): { ok: true; data: VehicleInput } | 
   const yearMonth = parseModelYearMonth(value.modelYear);
   if (!yearMonth.ok) return { ok: false, errors: { modelYear: "연식은 2020 또는 2020/03 형식으로 입력해 주세요." } };
   const internal = value.internal;
+  const receipt = parseSaleReceipt(internal?.actualSaleAmount ?? null);
+  if (!receipt.ok) {
+    return { ok: false, errors: { actualSaleAmount: "실제 판매금액은 1200 또는 1200/800 형식으로 적어 주세요." } };
+  }
   return {
     ok: true,
     data: {
@@ -737,7 +743,8 @@ export function parseVehicle(body: unknown): { ok: true; data: VehicleInput } | 
       internal: {
         purchaseCost: internal?.purchaseCost ?? null,
         purchaseCurrency: internal?.purchaseCurrency?.trim().toUpperCase() || null,
-        actualSaleAmount: internal?.actualSaleAmount ?? null,
+        actualSaleAmount: receipt.value.sale,
+        vatReceiptAmount: receipt.value.vat,
         saleCurrency: internal?.saleCurrency?.trim().toUpperCase() || null,
         extraCosts: internal?.extraCosts ?? null,
         agentFee: internal?.agentFee ?? null,

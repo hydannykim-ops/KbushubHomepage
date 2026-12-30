@@ -954,6 +954,7 @@ export function createDemoStore(dir: string) {
             purchaseCost: null,
             purchaseCurrency: null,
             actualSaleAmount: null,
+            vatReceiptAmount: null,
             saleCurrency: null,
             extraCosts: null,
             agentFee: null,

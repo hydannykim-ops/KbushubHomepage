@@ -7,6 +7,7 @@ import { MakerModelPicker } from "@/components/maker-model-picker";
 import { standardForModel } from "@/lib/domain/model-specs";
 import type { AdminVehicle, Agent, Fuel, Inquiry, InquiryStatus, Steering, Transmission, VehicleClass } from "@/lib/domain/types";
 import { classForModel } from "@/lib/domain/vehicle-catalog";
+import { formatSaleReceipt } from "@/lib/domain/sale-receipt";
 import type { QuoteInput } from "@/lib/domain/validation";
 import { fuelLabel, inquiryStatusLabel } from "@/lib/labels";
 
@@ -252,7 +253,17 @@ export function VehicleForm({ vehicle }: { vehicle: AdminVehicle | null }) {
         <legend className="px-2 text-sm font-semibold">내부 재무 · 공개 API에 포함되지 않음 · 자동 정산 없음</legend>
         <Label text="매입원가"><input name="purchaseCost" defaultValue={v?.internal.purchaseCost ?? ""} className={field} /></Label>
         <Label text="매입 통화"><input name="purchaseCurrency" defaultValue={v?.internal.purchaseCurrency ?? ""} className={field} /></Label>
-        <Label text="실제 판매금액"><input name="actualSaleAmount" defaultValue={v?.internal.actualSaleAmount ?? ""} className={field} /></Label>
+        <Label text="실제 판매금액" className="md:col-span-2">
+          <input
+            name="actualSaleAmount"
+            defaultValue={formatSaleReceipt(v?.internal.actualSaleAmount, v?.internal.vatReceiptAmount)}
+            placeholder="1200/800"
+            className={field}
+          />
+          <span className="text-xs font-normal text-muted">
+            1200/800 이면 실제 판매금액은 1200이고, 부가세 영수증은 800까지 끊어 줍니다. 손익은 앞 금액으로 계산합니다.
+          </span>
+        </Label>
         <Label text="판매 통화"><input name="saleCurrency" defaultValue={v?.internal.saleCurrency ?? ""} className={field} /></Label>
         <Label text="부대비용"><input name="extraCosts" defaultValue={v?.internal.extraCosts ?? ""} className={field} /></Label>
         <Label text="에이전트 수수료 기록"><input name="agentFee" defaultValue={v?.internal.agentFee ?? ""} className={field} /></Label>
