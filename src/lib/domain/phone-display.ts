@@ -19,6 +19,14 @@ export function formatContactPhone(raw: string | null | undefined, style: "domes
   return `+82 ${rest}`;
 }
 
+/** Shows the WhatsApp number itself, which can differ from the phone number. */
+export function formatWhatsappNumber(e164: string | null | undefined): string | null {
+  const digits = e164?.trim();
+  if (!digits) return null;
+  const mobile = /^82(10)(\d{4})(\d{4})$/.exec(digits);
+  return mobile ? `+82 ${mobile[1]}-${mobile[2]}-${mobile[3]}` : `+${digits}`;
+}
+
 export function contactTelHref(raw: string | null | undefined): string | null {
   if (!raw?.trim()) return null;
   const digits = raw.replace(/\D/g, "");

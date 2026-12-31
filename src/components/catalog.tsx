@@ -11,6 +11,7 @@ import { photoUrl } from "@/lib/domain/photo-url";
 import { makerLabel, modelLabel, vehicleTitle } from "@/lib/domain/vehicle-catalog";
 import { classLabel, fuelLabel, statusLabel, transferLabel, transmissionLabel } from "@/lib/labels";
 import { whatsappHref, whatsappMessage } from "@/lib/domain/referral";
+import { formatWhatsappNumber } from "@/lib/domain/phone-display";
 
 export function DemoBanner({ lang }: { lang: Lang }) {
   return (
@@ -250,6 +251,7 @@ export function contactActions(input: {
     phoneHref,
     kakao: input.kakaoUrl,
     whatsapp: input.whatsappE164 ? whatsappHref(input.whatsappE164, message) : null,
+    whatsappNumber: formatWhatsappNumber(input.whatsappE164),
   };
 }
 
